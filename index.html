@@ -263,12 +263,49 @@
     <!-- 2. 애플리케이션 로직 영역 (데이터 로더, TTS, UI 렌더링, 퀴즈 엔진)     -->
     <!-- ===================================================================== -->
     <script>
-        // 외부 JS 파일(study_data.js)에서 정의된 학습 데이터 참조
-        const dialogueGroups = window.STUDY_DATA || [];
-        
-        if (dialogueGroups.length === 0) {
-            console.error("study_data.js 파일을 불러오지 못했거나 데이터가 비어 있습니다.");
-        }
+        // 미리보기(Preview) 환경 등 study_data.js를 불러올 수 없는 경우를 대비한 예비 데이터
+        const FALLBACK_STUDY_DATA = [
+            {
+                id: 1,
+                lesson: "1강",
+                topic: "공부하기 (べんきょうします)",
+                items: [
+                    { type: "Q", jp: "べんきょうしますか？", romaji: "벤쿄-시마스카?", kr: "공부합니까?" },
+                    { type: "A", jp: "はい、べんきょうします。", romaji: "하이, 벤쿄-시마스.", kr: "네, 공부합니다." },
+                    { type: "A", jp: "いいえ、べんきょうしません。", romaji: "이이에, 벤쿄-시마센.", kr: "아니요, 공부하지 않습니다." }
+                ],
+                vocab: [
+                    { jp: "べんきょうします", romaji: "벤쿄-시마스", kr: "공부합니다 (동사)" },
+                    { jp: "はい", romaji: "하이", kr: "네 (긍정 대답)" },
+                    { jp: "いいえ", romaji: "이이에", kr: "아니요 (부정 대답)" }
+                ],
+                grammar: [
+                    { title: "~ますか？ (~합니까?)", desc: "정중한 현재/미래 의문형입니다. 문장 끝에 'か'를 붙여 질문합니다." },
+                    { title: "~ません (~하지 않습니다)", desc: "'~ます'의 정중한 부정 표현입니다. 'します'는 'しません'으로 바뀝니다." }
+                ]
+            },
+            {
+                id: 2,
+                lesson: "2강",
+                topic: "산책하기 (さんぽします)",
+                items: [
+                    { type: "Q", jp: "こうえんを さんぽしますか？", romaji: "코-엔오 산포시마스카?", kr: "공원을 산책합니까?" },
+                    { type: "A", jp: "はい、こうえんを さんぽします。", romaji: "하이, 코-엔오 산포시마스.", kr: "네, 공원을 산책합니다." }
+                ],
+                vocab: [
+                    { jp: "こうえん", romaji: "코-엔", kr: "공원 (명사)" },
+                    { jp: "さんぽします", romaji: "산포시마스", kr: "산책합니다 (동사)" }
+                ],
+                grammar: [
+                    { title: "장소 + を + 이동/경유 동사", desc: "산책하다(さんぽします) 등의 동사 앞에는 장소 뒤에 조사 'を(오)'를 씁니다." }
+                ]
+            }
+        ];
+
+        // 외부 JS 파일(study_data.js)이 로드되면 해당 데이터를 사용하고, 없으면 예비 데이터 사용
+        const dialogueGroups = (window.STUDY_DATA && window.STUDY_DATA.length > 0) 
+            ? window.STUDY_DATA 
+            : FALLBACK_STUDY_DATA;
 
         // 모든 문장을 단일 배열로 추출 (플래시카드 및 퀴즈용)
         const allSentences = dialogueGroups.flatMap(group => group.items);
