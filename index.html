@@ -66,14 +66,17 @@
             </div>
             
             <!-- 모드 전환 네비게이션 -->
-            <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
-                <button onclick="switchMode('list')" id="tab-list" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-rose-600 shadow-sm">
+            <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto">
+                <button onclick="switchMode('kana')" id="tab-kana" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-rose-600 shadow-sm whitespace-nowrap">
+                    <i class="fa-solid fa-font mr-1.5"></i>히라가나/가타카나
+                </button>
+                <button onclick="switchMode('list')" id="tab-list" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
                     <i class="fa-solid fa-list-ul mr-1.5"></i>대화 목록
                 </button>
-                <button onclick="switchMode('flashcard')" id="tab-flashcard" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+                <button onclick="switchMode('flashcard')" id="tab-flashcard" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
                     <i class="fa-solid fa-clone mr-1.5"></i>플래시카드
                 </button>
-                <button onclick="switchMode('quiz')" id="tab-quiz" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+                <button onclick="switchMode('quiz')" id="tab-quiz" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
                     <i class="fa-solid fa-circle-question mr-1.5"></i>실전 퀴즈
                 </button>
             </nav>
@@ -83,56 +86,95 @@
     <!-- 메인 컨텐츠 영역 -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6">
         
-        <!-- 1. 대화 목록 모드 -->
-        <section id="view-list" class="space-y-6">
-            <!-- 상단 필터 및 옵션 바 -->
+        <!-- 0. 히라가나 / 가타카나 오십음도 모드 (제일 앞) -->
+        <section id="view-kana" class="space-y-6">
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-4">
                 <div class="flex items-center gap-2 text-sm text-slate-600">
                     <i class="fa-solid fa-volume-high text-rose-500"></i>
-                    <span>문장을 클릭하거나 스피커 버튼을 눌러 발음을 들어보세요.</span>
+                    <span>글자를 클릭하면 원어민 발음을 들을 수 있습니다.</span>
                 </div>
-                <div class="flex items-center gap-4">
-                    <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 select-none">
-                        <input type="checkbox" id="toggle-romaji" checked onchange="renderList()" class="w-4 h-4 text-rose-500 rounded focus:ring-rose-500">
-                        <span>한국어 발음 표시</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 select-none">
-                        <input type="checkbox" id="toggle-meaning" checked onchange="renderList()" class="w-4 h-4 text-rose-500 rounded focus:ring-rose-500">
-                        <span>뜻 가리기 해제</span>
-                    </label>
+                <!-- 히라가나 / 가타카나 전환 버튼 -->
+                <div class="flex bg-slate-100 p-1 rounded-xl">
+                    <button onclick="setKanaType('hiragana')" id="btn-hiragana" class="px-4 py-1.5 rounded-lg text-sm font-bold transition bg-rose-500 text-white shadow-sm">
+                        히라가나 (ひらがな)
+                    </button>
+                    <button onclick="setKanaType('katakana')" id="btn-katakana" class="px-4 py-1.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                        가타카나 (カタカナ)
+                    </button>
                 </div>
             </div>
 
-            <!-- 강좌 네비게이션 컨트롤 (이전강 / 콤보박스 / 다음강) -->
-            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2 sm:gap-4">
-                <button id="btn-prev-lesson" onclick="changeLesson(-1)" class="px-3 sm:px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 shrink-0">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                    <span>이전강</span>
-                </button>
+            <!-- 청음(기본 오십음도) 표 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">기본</span>
+                        <span>청음 (오십음도 46자)</span>
+                    </h3>
+                    <span class="text-xs text-slate-500">아단 · 이단 · 우단 · 에단 · 오단</span>
+                </div>
+                <div id="kana-seion-grid" class="p-4 sm:p-6 space-y-2.5">
+                    <!-- JavaScript로 오십음도 그리드 생성 -->
+                </div>
+            </div>
 
-                <div class="relative flex-grow max-w-md">
-                    <select id="lesson-select" onchange="selectLesson(this.value)" aria-label="강좌 선택" class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-800 font-bold text-sm sm:text-base rounded-xl py-2.5 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 cursor-pointer transition">
-                        <!-- JavaScript로 1강~8강 옵션 동적 생성 -->
-                    </select>
-                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
-                        <i class="fa-solid fa-caret-down"></i>
+            <!-- 탁음 / 반탁음 표 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-500 text-white text-xs font-bold">응용</span>
+                        <span>탁음 (゛) & 반탁음 (゜)</span>
+                    </h3>
+                    <span class="text-xs text-slate-500">가행 · 자행 · 다행 · 바행 · 파행</span>
+                </div>
+                <div id="kana-dakuon-grid" class="p-4 sm:p-6 space-y-2.5">
+                    <!-- JavaScript로 탁음/반탁음 그리드 생성 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. 대화 목록 모드 -->
+        <section id="view-list" class="hidden space-y-6">
+            <!-- 강좌 선택 네비게이션 바 (이전강 / 콤보박스 / 다음강) -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
+                    <button id="btn-prev-lesson" onclick="changeLesson(-1)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-sm font-medium text-slate-700 transition flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-chevron-left text-xs"></i> 이전강
+                    </button>
+
+                    <div class="relative flex-grow sm:flex-grow-0 min-w-[200px]">
+                        <select id="lesson-select" onchange="selectLesson(this.value)" class="w-full appearance-none bg-rose-50/60 border border-rose-200 text-slate-800 font-bold text-sm rounded-xl pl-3.5 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer">
+                            <!-- JavaScript로 강좌 옵션 동적 생성 -->
+                        </select>
+                        <i class="fa-solid fa-chevron-down text-xs text-rose-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     </div>
+
+                    <button id="btn-next-lesson" onclick="changeLesson(1)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-sm font-medium text-slate-700 transition flex items-center gap-1.5 shrink-0">
+                        다음강 <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
                 </div>
 
-                <button id="btn-next-lesson" onclick="changeLesson(1)" class="px-3 sm:px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 shrink-0">
-                    <span>다음강</span>
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
+                <!-- 표시 옵션 토글 -->
+                <div class="flex items-center gap-4 text-sm text-slate-600 w-full sm:w-auto justify-end border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="toggle-romaji" checked onchange="renderList()" class="w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                        <span>한글 발음</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="toggle-meaning" checked onchange="renderList()" class="w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                        <span>뜻 보기</span>
+                    </label>
+                </div>
             </div>
 
-            <!-- 현재 선택된 강의 대화 컨테이너 -->
+            <!-- 현재 강좌 대화문 컨테이너 -->
             <div id="dialogue-container">
-                <!-- JavaScript로 동적 생성됨 -->
+                <!-- JavaScript로 동적 생성 -->
             </div>
 
             <!-- 하단 핵심 단어 및 문법 노트 컨테이너 -->
-            <div id="study-notes-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- JavaScript로 동적 생성됨 -->
+            <div id="study-notes-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- JavaScript로 동적 생성 -->
             </div>
         </section>
 
@@ -336,24 +378,95 @@
         }
 
         function switchMode(mode) {
-            const views = ['list', 'flashcard', 'quiz'];
+            const views = ['kana', 'list', 'flashcard', 'quiz'];
             views.forEach(v => {
                 const viewEl = document.getElementById(`view-${v}`);
                 const tabEl = document.getElementById(`tab-${v}`);
                 if (v === mode) {
                     viewEl.classList.remove('hidden');
-                    tabEl.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-rose-600 shadow-sm';
+                    tabEl.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-rose-600 shadow-sm whitespace-nowrap';
                 } else {
                     viewEl.classList.add('hidden');
-                    tabEl.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+                    tabEl.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap';
                 }
             });
 
-            if (mode === 'flashcard') {
+            if (mode === 'kana') {
+                renderKana();
+            } else if (mode === 'flashcard') {
                 updateFlashcardUI();
             } else if (mode === 'quiz') {
                 startQuiz();
             }
+        }
+
+        // ================= 0. 히라가나 / 가타카나 오십음도 데이터 및 렌더링 =================
+        let currentKanaType = 'hiragana'; // 'hiragana' 또는 'katakana'
+
+        const KANA_SEION = [
+            { row: "あ행", chars: [{ h: "あ", k: "ア", r: "아" }, { h: "い", k: "イ", r: "이" }, { h: "う", k: "ウ", r: "우" }, { h: "え", k: "エ", r: "에" }, { h: "お", k: "オ", r: "오" }] },
+            { row: "か행", chars: [{ h: "か", k: "カ", r: "카" }, { h: "き", k: "キ", r: "키" }, { h: "く", k: "ク", r: "쿠" }, { h: "け", k: "ケ", r: "케" }, { h: "こ", k: "コ", r: "코" }] },
+            { row: "さ행", chars: [{ h: "さ", k: "サ", r: "사" }, { h: "し", k: "シ", r: "시" }, { h: "す", k: "ス", r: "스" }, { h: "せ", k: "セ", r: "세" }, { h: "そ", k: "ソ", r: "소" }] },
+            { row: "た행", chars: [{ h: "た", k: "タ", r: "타" }, { h: "ち", k: "チ", r: "치" }, { h: "つ", k: "ツ", r: "츠" }, { h: "て", k: "テ", r: "테" }, { h: "と", k: "ト", r: "토" }] },
+            { row: "な행", chars: [{ h: "な", k: "ナ", r: "나" }, { h: "に", k: "ニ", r: "니" }, { h: "ぬ", k: "ヌ", r: "누" }, { h: "ね", k: "ネ", r: "네" }, { h: "の", k: "ノ", r: "노" }] },
+            { row: "は행", chars: [{ h: "は", k: "ハ", r: "하" }, { h: "ひ", k: "ヒ", r: "히" }, { h: "ふ", k: "フ", r: "후" }, { h: "へ", k: "ヘ", r: "헤" }, { h: "ほ", k: "ホ", r: "호" }] },
+            { row: "ま행", chars: [{ h: "ま", k: "マ", r: "마" }, { h: "み", k: "ミ", r: "미" }, { h: "む", k: "ム", r: "무" }, { h: "め", k: "メ", r: "메" }, { h: "も", k: "モ", r: "모" }] },
+            { row: "や행", chars: [{ h: "や", k: "ヤ", r: "야" }, null, { h: "ゆ", k: "ユ", r: "유" }, null, { h: "よ", k: "ヨ", r: "요" }] },
+            { row: "ら행", chars: [{ h: "ら", k: "ラ", r: "라" }, { h: "り", k: "リ", r: "리" }, { h: "る", k: "ル", r: "루" }, { h: "れ", k: "レ", r: "레" }, { h: "ろ", k: "ロ", r: "로" }] },
+            { row: "わ행", chars: [{ h: "わ", k: "ワ", r: "와" }, null, null, null, { h: "を", k: "ヲ", r: "오(을/를)" }] },
+            { row: "ん", chars: [{ h: "ん", k: "ン", r: "응(받침)" }, null, null, null, null] }
+        ];
+
+        const KANA_DAKUON = [
+            { row: "が행", chars: [{ h: "が", k: "ガ", r: "가" }, { h: "ぎ", k: "ギ", r: "기" }, { h: "ぐ", k: "グ", r: "구" }, { h: "げ", k: "ゲ", r: "게" }, { h: "ご", k: "ゴ", r: "고" }] },
+            { row: "ざ행", chars: [{ h: "ざ", k: "ザ", r: "자" }, { h: "じ", k: "ジ", r: "지" }, { h: "ず", k: "ズ", r: "즈" }, { h: "ぜ", k: "ゼ", r: "제" }, { h: "ぞ", k: "ゾ", r: "조" }] },
+            { row: "だ행", chars: [{ h: "だ", k: "ダ", r: "다" }, { h: "ぢ", k: "ヂ", r: "지" }, { h: "づ", k: "ヅ", r: "즈" }, { h: "で", k: "デ", r: "데" }, { h: "ど", k: "ド", r: "도" }] },
+            { row: "ば행", chars: [{ h: "ば", k: "バ", r: "바" }, { h: "び", k: "ビ", r: "비" }, { h: "ぶ", k: "ブ", r: "부" }, { h: "べ", k: "ベ", r: "베" }, { h: "ぼ", k: "ボ", r: "보" }] },
+            { row: "ぱ행", chars: [{ h: "ぱ", k: "パ", r: "파" }, { h: "ぴ", k: "ピ", r: "피" }, { h: "ぷ", k: "プ", r: "푸" }, { h: "ぺ", k: "ペ", r: "페" }, { h: "ぽ", k: "ポ", r: "포" }] }
+        ];
+
+        function setKanaType(type) {
+            currentKanaType = type;
+            const btnH = document.getElementById('btn-hiragana');
+            const btnK = document.getElementById('btn-katakana');
+            
+            if (type === 'hiragana') {
+                btnH.className = 'px-4 py-1.5 rounded-lg text-sm font-bold transition bg-rose-500 text-white shadow-sm';
+                btnK.className = 'px-4 py-1.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                btnK.className = 'px-4 py-1.5 rounded-lg text-sm font-bold transition bg-rose-500 text-white shadow-sm';
+                btnH.className = 'px-4 py-1.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            }
+            renderKana();
+        }
+
+        function buildKanaRowsHTML(rowsData) {
+            return rowsData.map(rowObj => `
+                <div class="grid grid-cols-6 gap-2 items-center">
+                    <div class="text-xs font-bold text-slate-400 text-center jp-font bg-slate-50 py-3 rounded-xl border border-slate-100">
+                        ${rowObj.row}
+                    </div>
+                    ${rowObj.chars.map(item => {
+                        if (!item) {
+                            return `<div class="h-16 sm:h-20 rounded-xl bg-slate-50/40 border border-dashed border-slate-100"></div>`;
+                        }
+                        const mainChar = currentKanaType === 'hiragana' ? item.h : item.k;
+                        const subChar = currentKanaType === 'hiragana' ? item.k : item.h;
+                        return `
+                            <button onclick="speakJapanese('${item.h}')" class="h-16 sm:h-20 rounded-xl bg-white border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 shadow-sm transition flex flex-col items-center justify-center relative group cursor-pointer">
+                                <span class="text-[10px] text-slate-300 group-hover:text-rose-400 absolute top-1.5 right-2 jp-font">${subChar}</span>
+                                <span class="jp-font text-xl sm:text-2xl font-bold text-slate-800 group-hover:text-rose-600 transition">${mainChar}</span>
+                                <span class="text-xs font-medium text-slate-500 mt-0.5">${item.r}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `).join('');
+        }
+
+        function renderKana() {
+            document.getElementById('kana-seion-grid').innerHTML = buildKanaRowsHTML(KANA_SEION);
+            document.getElementById('kana-dakuon-grid').innerHTML = buildKanaRowsHTML(KANA_DAKUON);
         }
 
         // ================= 1. 대화 목록 & 강좌 네비게이션 렌더링 =================
@@ -639,6 +752,7 @@
 
         // 초기 렌더링 실행
         window.onload = () => {
+            renderKana();
             initLessonSelector();
             renderList();
         };
