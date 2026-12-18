@@ -66,18 +66,18 @@
             </div>
             
             <!-- 모드 전환 네비게이션 -->
-            <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto">
-                <button onclick="switchMode('kana')" id="tab-kana" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-rose-600 shadow-sm whitespace-nowrap">
-                    <i class="fa-solid fa-font mr-1.5"></i>히라가나/가타카나
+            <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto justify-between gap-1">
+                <button onclick="switchMode('kana')" id="tab-kana" class="flex-1 sm:flex-none px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-rose-600 shadow-sm whitespace-nowrap">
+                    <i class="fa-solid fa-font mr-1"></i>오십음도
                 </button>
-                <button onclick="switchMode('list')" id="tab-list" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
-                    <i class="fa-solid fa-list-ul mr-1.5"></i>대화 목록
+                <button onclick="switchMode('list')" id="tab-list" class="flex-1 sm:flex-none px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    <i class="fa-solid fa-list-ul mr-1"></i>대화목록
                 </button>
-                <button onclick="switchMode('flashcard')" id="tab-flashcard" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
-                    <i class="fa-solid fa-clone mr-1.5"></i>플래시카드
+                <button onclick="switchMode('flashcard')" id="tab-flashcard" class="flex-1 sm:flex-none px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    <i class="fa-solid fa-clone mr-1"></i>플래시카드
                 </button>
-                <button onclick="switchMode('quiz')" id="tab-quiz" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
-                    <i class="fa-solid fa-circle-question mr-1.5"></i>실전 퀴즈
+                <button onclick="switchMode('quiz')" id="tab-quiz" class="flex-1 sm:flex-none px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    <i class="fa-solid fa-circle-question mr-1"></i>실전퀴즈
                 </button>
             </nav>
         </div>
@@ -106,12 +106,12 @@
 
             <!-- 청음(기본 오십음도) 표 -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                    <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">기본</span>
-                        <span>청음 (오십음도 46자)</span>
+                <div class="bg-slate-50 px-3.5 sm:px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[11px] sm:text-xs font-bold shrink-0">기본</span>
+                        <span>청음 (46자)</span>
                     </h3>
-                    <span class="text-xs text-slate-500">아단 · 이단 · 우단 · 에단 · 오단</span>
+                    <span class="text-[11px] sm:text-xs text-slate-500 whitespace-nowrap">아·이·우·에·오단</span>
                 </div>
                 <div id="kana-seion-grid" class="p-2.5 sm:p-5 space-y-1.5 sm:space-y-2">
                     <!-- JavaScript로 오십음도 그리드 생성 -->
@@ -129,6 +129,65 @@
                 </div>
                 <div id="kana-dakuon-grid" class="p-2.5 sm:p-5 space-y-1.5 sm:space-y-2">
                     <!-- JavaScript로 탁음/반탁음 그리드 생성 -->
+                </div>
+            </div>
+
+            <!-- 가타카나 실전 단어 읽기 연습 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-amber-50/70 px-4 sm:px-5 py-3 border-b border-amber-100 flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-xs font-bold">실전</span>
+                        <span>가타카나 단어 읽기</span>
+                    </h3>
+                    <button onclick="toggleKatakanaPracticeMeaning()" id="btn-kata-practice-toggle" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-amber-700 hover:bg-amber-100 transition whitespace-nowrap">
+                        <i class="fa-solid fa-eye mr-1"></i>뜻 모두 보기
+                    </button>
+                </div>
+                <div class="p-3 sm:p-5">
+                    <p class="text-xs text-slate-500 mb-3">카드를 눌러 발음을 듣고, 내가 읽은 외래어가 맞는지 뜻을 확인해보세요!</p>
+                    <div id="katakana-practice-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+                        <!-- JavaScript로 가타카나 연습 단어 카드 생성 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 헷갈리는 쌍둥이 가타카나 비교 가이드 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-purple-50/70 px-4 sm:px-5 py-3 border-b border-purple-100 flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md bg-purple-600 text-white text-xs font-bold">꿀팁</span>
+                        <span>쌍둥이 글자 완벽 구별법</span>
+                    </h3>
+                    <span class="text-[11px] sm:text-xs text-purple-700 font-medium whitespace-nowrap">클릭해서 발음 비교</span>
+                </div>
+                <div class="p-3 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3" id="katakana-twins-grid">
+                    <!-- JavaScript로 쌍둥이 비교 카드 생성 -->
+                </div>
+            </div>
+
+            <!-- 가타카나 스피드 퀴즈 미니게임 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-rose-50/70 px-4 sm:px-5 py-3 border-b border-rose-100 flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">게임</span>
+                        <span>가타카나 스피드 퀴즈</span>
+                    </h3>
+                    <span class="text-xs font-bold text-rose-600 bg-white px-2.5 py-1 rounded-full border border-rose-200">
+                        연속 정답: <span id="kata-quiz-streak">0</span>콤보 🔥
+                    </span>
+                </div>
+                <div class="p-4 sm:p-6 text-center">
+                    <p class="text-xs text-slate-500 mb-3">제시된 가타카나의 올바른 발음을 빠르게 선택하세요!</p>
+                    <div class="inline-flex flex-col items-center justify-center w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-slate-50 border-2 border-slate-200 mb-5 shadow-inner relative">
+                        <span id="kata-quiz-char" class="jp-font text-5xl sm:text-6xl font-bold text-slate-900">シ</span>
+                        <button onclick="speakKataQuizChar()" class="absolute -bottom-3 right-2 w-8 h-8 rounded-full bg-rose-500 text-white shadow-md flex items-center justify-center hover:bg-rose-600 transition">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="kata-quiz-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-lg mx-auto">
+                        <!-- JavaScript로 4지선다 버튼 생성 -->
+                    </div>
+                    <p id="kata-quiz-msg" class="text-xs font-bold mt-3 h-4 text-slate-500"></p>
                 </div>
             </div>
         </section>
@@ -305,7 +364,7 @@
     <!-- 2. 애플리케이션 로직 영역 (데이터 로더, TTS, UI 렌더링, 퀴즈 엔진)     -->
     <!-- ===================================================================== -->
     <script>
-        // 미리보기(Preview) 환경 등 study_data.js를 불러올 수 없는 경우를 대비한 예비 데이터
+        // 미리보기(Preview) 환경 등 study_data.js를 불러올 수 없는 경우를 대비한 전체 예비 데이터 (1강~8강)
         const FALLBACK_STUDY_DATA = [
             {
                 id: 1,
@@ -339,7 +398,125 @@
                     { jp: "さんぽします", romaji: "산포시마스", kr: "산책합니다 (동사)" }
                 ],
                 grammar: [
-                    { title: "장소 + を + 이동/경유 동사", desc: "산책하다(さんぽします) 등의 동사 앞에는 장소 뒤에 조사 'を(오)'를 씁니다." }
+                    { title: "장소 + を + 이동/경유 동사", desc: "산책하다(さんぽします), 걷다(あるきます) 등의 동사 앞에는 장소 뒤에 조사 'を(오)'를 씁니다." }
+                ]
+            },
+            {
+                id: 3,
+                lesson: "3강",
+                topic: "음식 먹기 (たべます)",
+                items: [
+                    { type: "Q", jp: "なにを たべますか？", romaji: "나니오 타베마스카?", kr: "무엇을 먹습니까?" },
+                    { type: "A", jp: "なにも たべません。", romaji: "나니모 타베마센.", kr: "아무것도 먹지 않습니다." }
+                ],
+                vocab: [
+                    { jp: "なに", romaji: "나니", kr: "무엇 (의문사)" },
+                    { jp: "たべます", romaji: "타베마스", kr: "먹습니다 (동사)" }
+                ],
+                grammar: [
+                    { title: "명사 + を + 타동사", desc: "목적어를 나타내는 조사 'を(오)'를 사용하여 '~을/를 먹다'를 표현합니다." },
+                    { title: "なにも + 부정형 (~ません)", desc: "의문사 'なに'에 조사 'も'를 붙이고 뒤에 부정형을 쓰면 '아무것도 ~하지 않다'라는 완전 부정이 됩니다." }
+                ]
+            },
+            {
+                id: 4,
+                lesson: "4강",
+                topic: "음료 마시기 (のみます)",
+                items: [
+                    { type: "Q", jp: "コーヒーを のみますか？", romaji: "코-히-오 노미마스카?", kr: "커피를 마십니까?" },
+                    { type: "A", jp: "はい、コーヒーを のみます。", romaji: "하이, 코-히-오 노미마스.", kr: "네, 커피를 마십니다." },
+                    { type: "Q", jp: "コーラを のみますか？", romaji: "코-라오 노미마스카?", kr: "콜라를 마십니까?" },
+                    { type: "A", jp: "いいえ、コーラは のみません。ビールを のみます。", romaji: "이이에, 코-라와 노미마센. 비-루오 노미마스.", kr: "아니요, 콜라는 마시지 않습니다. 맥주를 마십니다." }
+                ],
+                vocab: [
+                    { jp: "コーヒー", romaji: "코-히-", kr: "커피" },
+                    { jp: "コーラ", romaji: "코-라", kr: "콜라" },
+                    { jp: "ビール", romaji: "비-루", kr: "맥주" },
+                    { jp: "のみます", romaji: "노미마스", kr: "마십니다 (동사)" }
+                ],
+                grammar: [
+                    { title: "대조의 조사 は (와)", desc: "부정문에서 목적어를 강조하거나 다른 것과 대조할 때 'を' 대신 'は(와)'를 자주 사용합니다." }
+                ]
+            },
+            {
+                id: 5,
+                lesson: "5강",
+                topic: "장소 이동하기 (いきます)",
+                items: [
+                    { type: "Q", jp: "びようしつに いきますか？", romaji: "비요-시츠니 이키마스카?", kr: "미용실에 갑니까?" },
+                    { type: "A", jp: "はい、びようしつに いきます。", romaji: "하이, 비요-시츠니 이키마스.", kr: "네, 미용실에 갑니다." },
+                    { type: "Q", jp: "ぎんこうに いきますか？", romaji: "긴코-니 이키마스카?", kr: "은행에 갑니까?" },
+                    { type: "A", jp: "いいえ、ぎんこうに いかないです。スーパーに いきます。", romaji: "이이에, 긴코-니 이카나이데스. 스-파-니 이키마스.", kr: "아니요, 은행에 가지 않습니다. 슈퍼에 갑니다." }
+                ],
+                vocab: [
+                    { jp: "びようしつ", romaji: "비요-시츠", kr: "미용실" },
+                    { jp: "ぎんこう", romaji: "긴코-", kr: "은행" },
+                    { jp: "スーパー", romaji: "스-파-", kr: "슈퍼마켓" },
+                    { jp: "いきます", romaji: "이키마스", kr: "갑니다 (동사)" }
+                ],
+                grammar: [
+                    { title: "장소 + に + いきます", desc: "이동의 목적지를 나타낼 때 장소 뒤에 조사 'に(~에)'를 붙입니다." },
+                    { title: "~ないです (~하지 않습니다)", desc: "'~ません'과 같은 뜻의 정중한 부정 표현으로 회화에서 자주 쓰입니다." }
+                ]
+            },
+            {
+                id: 6,
+                lesson: "6강",
+                topic: "영화와 쇼핑 (みます / します)",
+                items: [
+                    { type: "Q", jp: "えいがを みますか？", romaji: "에-가오 미마스카?", kr: "영화를 봅니까?" },
+                    { type: "A", jp: "はい、えいがを みます。", romaji: "하이, 에-가오 미마스.", kr: "네, 영화를 봅니다." },
+                    { type: "A", jp: "いいえ、かいものを します。", romaji: "이이에, 카이모노오 시마스.", kr: "아니요, 쇼핑을 합니다." }
+                ],
+                vocab: [
+                    { jp: "えいが", romaji: "에-가", kr: "영화" },
+                    { jp: "みます", romaji: "미마스", kr: "봅니다 (동사)" },
+                    { jp: "かいもの", romaji: "카이모노", kr: "쇼핑, 장보기" },
+                    { jp: "します", romaji: "시마스", kr: "합니다 (동사)" }
+                ],
+                grammar: [
+                    { title: "명사 + を します", desc: "동작성 명사(쇼핑, 공부 등) 뒤에 'を します'를 붙여 '~을 합니다'라는 동사 표현을 만듭니다." }
+                ]
+            },
+            {
+                id: 7,
+                lesson: "7강",
+                topic: "책과 만화 읽기 (よみます)",
+                items: [
+                    { type: "Q", jp: "リナさんは ほんを よみますか？", romaji: "리나상와 혼오 요미마스카?", kr: "리나 씨는 책을 읽습니까?" },
+                    { type: "A", jp: "はい、ほんを よみます。", romaji: "하이, 혼오 요미마스.", kr: "네, 책을 읽습니다." },
+                    { type: "Q", jp: "リナさんは しょうせつを よみますか？", romaji: "리나상와 쇼-세츠오 요미마스카?", kr: "리나 씨는 소설을 읽습니까?" },
+                    { type: "A", jp: "いいえ、まんがを よみます。", romaji: "이이에, 망가오 요미마스.", kr: "아니요, 만화를 읽습니다." }
+                ],
+                vocab: [
+                    { jp: "~さん", romaji: "~상", kr: "~씨 (상대방 호칭)" },
+                    { jp: "ほん", romaji: "혼", kr: "책" },
+                    { jp: "しょうせつ", romaji: "쇼-세츠", kr: "소설" },
+                    { jp: "まんが", romaji: "망가", kr: "만화" },
+                    { jp: "よみます", romaji: "요미마스", kr: "읽습니다 (동사)" }
+                ],
+                grammar: [
+                    { title: "주어 + は (~은/는)", desc: "문장의 주제를 나타내는 조사 'は'는 히라가나 'は'로 적고 발음은 '와'로 합니다." }
+                ]
+            },
+            {
+                id: 8,
+                lesson: "8강",
+                topic: "친구와 놀기 (あそびます)",
+                items: [
+                    { type: "Q", jp: "ユハさんと あそびますか？", romaji: "유하상토 아소비마스카?", kr: "유하 씨랑 놉니까?" },
+                    { type: "A", jp: "はい、ユハさんと あそびます。", romaji: "하이, 유하상토 아소비마스.", kr: "네, 유하 씨랑 놉니다." },
+                    { type: "Q", jp: "こうえんで あそびますか？", romaji: "코-엔데 아소비마스카?", kr: "공원에서 놉니까?" },
+                    { type: "A", jp: "いいえ、べんきょうを します。", romaji: "이이에, 벤쿄-오 시마스.", kr: "아니요, 공부를 합니다." }
+                ],
+                vocab: [
+                    { jp: "あそびます", romaji: "아소비마스", kr: "놉니다 (동사)" },
+                    { jp: "こうえん", romaji: "코-엔", kr: "공원" },
+                    { jp: "べんきょう", romaji: "벤쿄-", kr: "공부" }
+                ],
+                grammar: [
+                    { title: "사람 + と (~와/과, ~랑)", desc: "행동을 함께하는 상대를 나타낼 때 사람 이름 뒤에 조사 'と'를 붙입니다." },
+                    { title: "장소 + で (~에서)", desc: "동작이 이루어지는 장소를 나타낼 때 장소 뒤에 조사 'で'를 사용합니다." }
                 ]
             }
         ];
@@ -384,52 +561,113 @@
                 const tabEl = document.getElementById(`tab-${v}`);
                 if (v === mode) {
                     viewEl.classList.remove('hidden');
-                    tabEl.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-rose-600 shadow-sm whitespace-nowrap';
+                    tabEl.className = 'flex-1 sm:flex-none px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-rose-600 shadow-sm whitespace-nowrap';
                 } else {
                     viewEl.classList.add('hidden');
-                    tabEl.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap';
+                    tabEl.className = 'flex-1 sm:flex-none px-2 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 whitespace-nowrap';
                 }
             });
 
             if (mode === 'kana') {
                 renderKana();
+            } else if (mode === 'list') {
+                renderList();
             } else if (mode === 'flashcard') {
-                updateFlashcardUI();
+                renderFlashcard();
             } else if (mode === 'quiz') {
                 startQuiz();
             }
         }
 
         // ================= 0. 히라가나 / 가타카나 오십음도 데이터 및 렌더링 =================
-        let currentKanaType = 'hiragana'; // 'hiragana' 또는 'katakana'
+        let currentKanaType = 'hiragana'; // 'hiragana' | 'katakana'
 
         const KANA_SEION = [
-            { row: "あ행", chars: [{ h: "あ", k: "ア", r: "아" }, { h: "い", k: "イ", r: "이" }, { h: "う", k: "ウ", r: "우" }, { h: "え", k: "エ", r: "에" }, { h: "お", k: "オ", r: "오" }] },
-            { row: "か행", chars: [{ h: "か", k: "カ", r: "카" }, { h: "き", k: "キ", r: "키" }, { h: "く", k: "ク", r: "쿠" }, { h: "け", k: "ケ", r: "케" }, { h: "こ", k: "コ", r: "코" }] },
-            { row: "さ행", chars: [{ h: "さ", k: "サ", r: "사" }, { h: "し", k: "シ", r: "시" }, { h: "す", k: "ス", r: "스" }, { h: "せ", k: "セ", r: "세" }, { h: "そ", k: "ソ", r: "소" }] },
-            { row: "た행", chars: [{ h: "た", k: "タ", r: "타" }, { h: "ち", k: "チ", r: "치" }, { h: "つ", k: "ツ", r: "츠" }, { h: "て", k: "テ", r: "테" }, { h: "と", k: "ト", r: "토" }] },
-            { row: "な행", chars: [{ h: "な", k: "ナ", r: "나" }, { h: "に", k: "ニ", r: "니" }, { h: "ぬ", k: "ヌ", r: "누" }, { h: "ね", k: "ネ", r: "네" }, { h: "の", k: "ノ", r: "노" }] },
-            { row: "は행", chars: [{ h: "は", k: "ハ", r: "하" }, { h: "ひ", k: "ヒ", r: "히" }, { h: "ふ", k: "フ", r: "후" }, { h: "へ", k: "ヘ", r: "헤" }, { h: "ほ", k: "ホ", r: "호" }] },
-            { row: "ま행", chars: [{ h: "ま", k: "マ", r: "마" }, { h: "み", k: "ミ", r: "미" }, { h: "む", k: "ム", r: "무" }, { h: "め", k: "メ", r: "메" }, { h: "も", k: "モ", r: "모" }] },
-            { row: "や행", chars: [{ h: "や", k: "ヤ", r: "야" }, null, { h: "ゆ", k: "ユ", r: "유" }, null, { h: "よ", k: "ヨ", r: "요" }] },
-            { row: "ら행", chars: [{ h: "ら", k: "ラ", r: "라" }, { h: "り", k: "リ", r: "리" }, { h: "る", k: "ル", r: "루" }, { h: "れ", k: "レ", r: "레" }, { h: "ろ", k: "ロ", r: "로" }] },
-            { row: "わ행", chars: [{ h: "わ", k: "ワ", r: "와" }, null, null, null, { h: "を", k: "ヲ", r: "오(을/를)" }] },
-            { row: "ん", chars: [{ h: "ん", k: "ン", r: "응(받침)" }, null, null, null, null] }
+            { row: "あ행", cols: [{ h: "あ", k: "ア", kr: "아" }, { h: "い", k: "イ", kr: "이" }, { h: "う", k: "ウ", kr: "우" }, { h: "え", k: "エ", kr: "에" }, { h: "お", k: "オ", kr: "오" }] },
+            { row: "か행", cols: [{ h: "か", k: "カ", kr: "카" }, { h: "き", k: "キ", kr: "키" }, { h: "く", k: "ク", kr: "쿠" }, { h: "け", k: "ケ", kr: "케" }, { h: "こ", k: "コ", kr: "코" }] },
+            { row: "さ행", cols: [{ h: "さ", k: "サ", kr: "사" }, { h: "し", k: "シ", kr: "시" }, { h: "す", k: "ス", kr: "스" }, { h: "せ", k: "セ", kr: "세" }, { h: "そ", k: "ソ", kr: "소" }] },
+            { row: "た행", cols: [{ h: "た", k: "タ", kr: "타" }, { h: "ち", k: "チ", kr: "치" }, { h: "つ", k: "ツ", kr: "츠" }, { h: "て", k: "テ", kr: "테" }, { h: "と", k: "ト", kr: "토" }] },
+            { row: "な행", cols: [{ h: "な", k: "ナ", kr: "나" }, { h: "に", k: "ニ", kr: "니" }, { h: "ぬ", k: "ヌ", kr: "누" }, { h: "ね", k: "ネ", kr: "네" }, { h: "の", k: "ノ", kr: "노" }] },
+            { row: "は행", cols: [{ h: "は", k: "ハ", kr: "하" }, { h: "ひ", k: "ヒ", kr: "히" }, { h: "ふ", k: "フ", kr: "후" }, { h: "へ", k: "ヘ", kr: "헤" }, { h: "ほ", k: "ホ", kr: "호" }] },
+            { row: "ま행", cols: [{ h: "ま", k: "マ", kr: "마" }, { h: "み", k: "ミ", kr: "미" }, { h: "む", k: "ム", kr: "무" }, { h: "め", k: "メ", kr: "메" }, { h: "も", k: "モ", kr: "모" }] },
+            { row: "や행", cols: [{ h: "や", k: "ヤ", kr: "야" }, null, { h: "ゆ", k: "ユ", kr: "유" }, null, { h: "よ", k: "ヨ", kr: "요" }] },
+            { row: "ら행", cols: [{ h: "ら", k: "ラ", kr: "라" }, { h: "り", k: "リ", kr: "리" }, { h: "る", k: "ル", kr: "루" }, { h: "れ", k: "レ", kr: "레" }, { h: "ろ", k: "ロ", kr: "로" }] },
+            { row: "わ행", cols: [{ h: "わ", k: "ワ", kr: "와" }, null, null, null, { h: "を", k: "ヲ", kr: "오(을/를)" }] },
+            { row: "ん", cols: [{ h: "ん", k: "ン", kr: "응(받침)" }, null, null, null, null] }
         ];
 
         const KANA_DAKUON = [
-            { row: "が행", chars: [{ h: "が", k: "ガ", r: "가" }, { h: "ぎ", k: "ギ", r: "기" }, { h: "ぐ", k: "グ", r: "구" }, { h: "げ", k: "ゲ", r: "게" }, { h: "ご", k: "ゴ", r: "고" }] },
-            { row: "ざ행", chars: [{ h: "ざ", k: "ザ", r: "자" }, { h: "じ", k: "ジ", r: "지" }, { h: "ず", k: "ズ", r: "즈" }, { h: "ぜ", k: "ゼ", r: "제" }, { h: "ぞ", k: "ゾ", r: "조" }] },
-            { row: "だ행", chars: [{ h: "だ", k: "ダ", r: "다" }, { h: "ぢ", k: "ヂ", r: "지" }, { h: "づ", k: "ヅ", r: "즈" }, { h: "で", k: "デ", r: "데" }, { h: "ど", k: "ド", r: "도" }] },
-            { row: "ば행", chars: [{ h: "ば", k: "バ", r: "바" }, { h: "び", k: "ビ", r: "비" }, { h: "ぶ", k: "ブ", r: "부" }, { h: "べ", k: "ベ", r: "베" }, { h: "ぼ", k: "ボ", r: "보" }] },
-            { row: "ぱ행", chars: [{ h: "ぱ", k: "パ", r: "파" }, { h: "ぴ", k: "ピ", r: "피" }, { h: "ぷ", k: "プ", r: "푸" }, { h: "ぺ", k: "ペ", r: "페" }, { h: "ぽ", k: "ポ", r: "포" }] }
+            { row: "が행", cols: [{ h: "が", k: "ガ", kr: "가" }, { h: "ぎ", k: "ギ", kr: "기" }, { h: "ぐ", k: "グ", kr: "구" }, { h: "げ", k: "ゲ", kr: "게" }, { h: "ご", k: "ゴ", kr: "고" }] },
+            { row: "ざ행", cols: [{ h: "ざ", k: "ザ", kr: "자" }, { h: "じ", k: "ジ", kr: "지" }, { h: "ず", k: "ズ", kr: "즈" }, { h: "ぜ", k: "ゼ", kr: "제" }, { h: "ぞ", k: "ゾ", kr: "조" }] },
+            { row: "だ행", cols: [{ h: "だ", k: "ダ", kr: "다" }, { h: "ぢ", k: "ヂ", kr: "지" }, { h: "づ", k: "ヅ", kr: "즈" }, { h: "で", k: "デ", kr: "데" }, { h: "ど", k: "ド", kr: "도" }] },
+            { row: "ば행", cols: [{ h: "ば", k: "バ", kr: "바" }, { h: "び", k: "ビ", kr: "비" }, { h: "ぶ", k: "ブ", kr: "부" }, { h: "べ", k: "ベ", kr: "베" }, { h: "ぼ", k: "ボ", kr: "보" }] },
+            { row: "ぱ행", cols: [{ h: "ぱ", k: "パ", kr: "파" }, { h: "ぴ", k: "ピ", kr: "피" }, { h: "ぷ", k: "プ", kr: "푸" }, { h: "ぺ", k: "ペ", kr: "페" }, { h: "ぽ", k: "ポ", kr: "포" }] }
         ];
+
+        // 가타카나 읽기 연습용 외래어 단어 목록
+        const KATAKANA_PRACTICE_WORDS = [
+            { jp: "コーヒー", romaji: "코-히-", kr: "커피" },
+            { jp: "コーラ", romaji: "코-라", kr: "콜라" },
+            { jp: "ビール", romaji: "비-루", kr: "맥주" },
+            { jp: "スーパー", romaji: "스-파-", kr: "슈퍼마켓" },
+            { jp: "コンビニ", romaji: "콘비니", kr: "편의점" },
+            { jp: "ホテル", romaji: "호테루", kr: "호텔" },
+            { jp: "タクシー", romaji: "타쿠시-", kr: "택시" },
+            { jp: "バナナ", romaji: "바나나", kr: "바나나" },
+            { jp: "カメラ", romaji: "카메라", kr: "카메라" },
+            { jp: "スマホ", romaji: "스마호", kr: "스마트폰" },
+            { jp: "パン", romaji: "팡", kr: "빵" },
+            { jp: "アイスクリーム", romaji: "아이스쿠리-무", kr: "아이스크림" }
+        ];
+
+        let showAllKataMeaning = false;
+        let revealedKataIndices = new Set();
+
+        function toggleKatakanaPracticeMeaning() {
+            showAllKataMeaning = !showAllKataMeaning;
+            if (!showAllKataMeaning) {
+                revealedKataIndices.clear();
+            }
+            const btn = document.getElementById('btn-kata-practice-toggle');
+            btn.innerHTML = showAllKataMeaning 
+                ? '<i class="fa-solid fa-eye-slash mr-1"></i>뜻 모두 가리기' 
+                : '<i class="fa-solid fa-eye mr-1"></i>뜻 모두 보기';
+            renderKatakanaPractice();
+        }
+
+        function handleKataWordClick(index) {
+            const word = KATAKANA_PRACTICE_WORDS[index];
+            speakJapanese(word.jp);
+            revealedKataIndices.add(index);
+            renderKatakanaPractice();
+        }
+
+        function renderKatakanaPractice() {
+            const grid = document.getElementById('katakana-practice-grid');
+            if (!grid) return;
+
+            grid.innerHTML = KATAKANA_PRACTICE_WORDS.map((item, idx) => {
+                const isRevealed = showAllKataMeaning || revealedKataIndices.has(idx);
+                return `
+                    <button onclick="handleKataWordClick(${idx})" class="p-3 rounded-xl border ${isRevealed ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white hover:border-amber-400'} transition text-left flex flex-col justify-between group cursor-pointer shadow-sm">
+                        <div class="flex items-center justify-between w-full mb-1">
+                            <span class="jp-font text-base sm:text-lg font-bold text-slate-800 group-hover:text-amber-600 transition">${item.jp}</span>
+                            <i class="fa-solid fa-volume-high text-xs text-slate-300 group-hover:text-amber-500"></i>
+                        </div>
+                        ${isRevealed 
+                            ? `<div class="text-xs"><span class="text-amber-700 font-bold">${item.kr}</span> <span class="text-slate-400">(${item.romaji})</span></div>`
+                            : `<div class="text-[11px] text-slate-400 flex items-center gap-1"><i class="fa-solid fa-hand-pointer text-[10px]"></i>눌러서 발음·뜻 확인</div>`
+                        }
+                    </button>
+                `;
+            }).join('');
+        }
 
         function setKanaType(type) {
             currentKanaType = type;
             const btnH = document.getElementById('btn-hiragana');
             const btnK = document.getElementById('btn-katakana');
-            
+
             if (type === 'hiragana') {
                 btnH.className = 'px-4 py-1.5 rounded-lg text-sm font-bold transition bg-rose-500 text-white shadow-sm';
                 btnK.className = 'px-4 py-1.5 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900';
@@ -440,41 +678,197 @@
             renderKana();
         }
 
-        function buildKanaRowsHTML(rowsData) {
-            return rowsData.map(rowObj => `
-                <div class="grid grid-cols-6 gap-1 sm:gap-2 items-center">
-                    <div class="text-[11px] sm:text-xs font-bold text-slate-400 text-center jp-font bg-slate-50 py-2 sm:py-2.5 rounded-lg sm:rounded-xl border border-slate-100">
-                        ${rowObj.row}
+        function buildKanaRowsHTML(rows) {
+            return rows.map(r => {
+                const cells = r.cols.map(c => {
+                    if (!c) {
+                        return `<div class="h-12 sm:h-16 rounded-xl bg-slate-50/60 border border-dashed border-slate-100"></div>`;
+                    }
+                    const mainChar = currentKanaType === 'hiragana' ? c.h : c.k;
+                    const subChar = currentKanaType === 'hiragana' ? c.k : c.h;
+                    return `
+                        <button onclick="speakJapanese('${c.h}')" class="relative h-12 sm:h-16 rounded-xl border border-slate-200 bg-white hover:border-rose-400 hover:bg-rose-50/60 active:scale-95 transition flex flex-col items-center justify-center shadow-2xs group">
+                            <span class="absolute top-0.5 right-1 sm:top-1 sm:right-1.5 text-[9px] sm:text-[10px] text-slate-400 jp-font">${subChar}</span>
+                            <span class="jp-font text-base sm:text-xl font-bold text-slate-900 group-hover:text-rose-600 leading-tight">${mainChar}</span>
+                            <span class="text-[10px] sm:text-xs font-medium text-slate-500 leading-none mt-0.5">${c.kr}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="grid grid-cols-6 gap-1 sm:gap-2 items-center">
+                        <div class="h-12 sm:h-16 rounded-xl bg-slate-100 text-slate-600 font-bold text-[11px] sm:text-xs flex items-center justify-center jp-font">
+                            ${r.row}
+                        </div>
+                        ${cells}
                     </div>
-                    ${rowObj.chars.map(item => {
-                        if (!item) {
-                            return `<div class="h-12 sm:h-16 rounded-lg sm:rounded-xl bg-slate-50/40 border border-dashed border-slate-100"></div>`;
-                        }
-                        const mainChar = currentKanaType === 'hiragana' ? item.h : item.k;
-                        const subChar = currentKanaType === 'hiragana' ? item.k : item.h;
-                        return `
-                            <button onclick="speakJapanese('${item.h}')" class="h-12 sm:h-16 rounded-lg sm:rounded-xl bg-white border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 shadow-sm transition flex flex-col items-center justify-center relative group cursor-pointer px-0.5">
-                                <span class="text-[9px] sm:text-[10px] text-slate-300 group-hover:text-rose-400 absolute top-0.5 right-1 sm:top-1 sm:right-1.5 jp-font leading-none">${subChar}</span>
-                                <span class="jp-font text-base sm:text-xl font-bold text-slate-800 group-hover:text-rose-600 transition leading-tight">${mainChar}</span>
-                                <span class="text-[10px] sm:text-xs font-medium text-slate-500 leading-tight mt-0.5 truncate max-w-full">${item.r}</span>
-                            </button>
-                        `;
-                    }).join('')}
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function renderKana() {
             document.getElementById('kana-seion-grid').innerHTML = buildKanaRowsHTML(KANA_SEION);
             document.getElementById('kana-dakuon-grid').innerHTML = buildKanaRowsHTML(KANA_DAKUON);
+            renderKatakanaPractice();
+            renderKatakanaTwins();
+            if (!currentKataQuizItem) {
+                nextKataSpeedQuiz();
+            }
+        }
+
+        // ================= 쌍둥이 가타카나 비교 & 스피드 퀴즈 엔진 =================
+        const KATAKANA_TWINS = [
+            {
+                pair: [
+                    { k: "シ", h: "し", kr: "시", tip: "가로 방향 (아래→위) / 히라가나 'し'의 꺾임 연상" },
+                    { k: "ツ", h: "つ", kr: "츠", tip: "세로 방향 (위→아래) / 히라가나 'つ'의 둥근 흐름 연상" }
+                ]
+            },
+            {
+                pair: [
+                    { k: "ソ", h: "そ", kr: "소", tip: "점이 위에서 아래로 떨어짐 (세로 느낌)" },
+                    { k: "ン", h: "ん", kr: "응", tip: "점이 아래에서 위로 올라감 (가로 느낌)" }
+                ]
+            },
+            {
+                pair: [
+                    { k: "ク", h: "く", kr: "쿠", tip: "윗선이 닫혀있고 획이 2개뿐 (숫자 7 모양)" },
+                    { k: "ケ", h: "け", kr: "케", tip: "가로선이 길게 뻗어 알파벳 'K'와 닮음" }
+                ]
+            },
+            {
+                pair: [
+                    { k: "ウ", h: "う", kr: "우", tip: "맨 위에 짧은 세로 획(뚜껑)이 있음" },
+                    { k: "ワ", h: "わ", kr: "와", tip: "윗부분이 비어있고 깔끔한 'ㄱ'자 형태" }
+                ]
+            }
+        ];
+
+        function renderKatakanaTwins() {
+            const container = document.getElementById('katakana-twins-grid');
+            if (!container) return;
+
+            container.innerHTML = KATAKANA_TWINS.map(group => {
+                const [a, b] = group.pair;
+                return `
+                    <div class="p-3.5 rounded-2xl border border-purple-100 bg-purple-50/20 flex flex-col justify-between gap-2.5">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="speakJapanese('${a.h}')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-400 transition flex items-center justify-between group">
+                                <div class="flex items-center gap-2">
+                                    <span class="jp-font text-2xl font-bold text-purple-700">${a.k}</span>
+                                    <span class="text-xs font-bold text-slate-700">(${a.kr})</span>
+                                </div>
+                                <i class="fa-solid fa-volume-high text-xs text-slate-300 group-hover:text-purple-500"></i>
+                            </button>
+                            <button onclick="speakJapanese('${b.h}')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-rose-400 transition flex items-center justify-between group">
+                                <div class="flex items-center gap-2">
+                                    <span class="jp-font text-2xl font-bold text-rose-600">${b.k}</span>
+                                    <span class="text-xs font-bold text-slate-700">(${b.kr})</span>
+                                </div>
+                                <i class="fa-solid fa-volume-high text-xs text-slate-300 group-hover:text-rose-500"></i>
+                            </button>
+                        </div>
+                        <div class="text-[11px] text-slate-600 space-y-1 bg-white/80 p-2 rounded-lg border border-slate-100">
+                            <p><strong class="text-purple-700">${a.k}(${a.kr}):</strong> ${a.tip}</p>
+                            <p><strong class="text-rose-600">${b.k}(${b.kr}):</strong> ${b.tip}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 가타카나 스피드 퀴즈 로직
+        const ALL_KANA_FLAT = [...KANA_SEION, ...KANA_DAKUON].flatMap(r => r.cols).filter(Boolean);
+        let currentKataQuizItem = null;
+        let kataQuizStreak = 0;
+        let kataQuizLocked = false;
+
+        function nextKataSpeedQuiz() {
+            kataQuizLocked = false;
+            const msgEl = document.getElementById('kata-quiz-msg');
+            if (msgEl) {
+                msgEl.textContent = '';
+                msgEl.className = 'text-xs font-bold mt-3 h-4 text-slate-500';
+            }
+
+            // 랜덤 문제 출제
+            const target = ALL_KANA_FLAT[Math.floor(Math.random() * ALL_KANA_FLAT.length)];
+            currentKataQuizItem = target;
+
+            const charEl = document.getElementById('kata-quiz-char');
+            if (charEl) charEl.textContent = target.k;
+
+            // 오답 3개 생성
+            const wrongs = ALL_KANA_FLAT
+                .filter(item => item.kr !== target.kr)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+            const choices = [target, ...wrongs].sort(() => Math.random() - 0.5);
+
+            const optionsEl = document.getElementById('kata-quiz-options');
+            if (optionsEl) {
+                optionsEl.innerHTML = choices.map(c => `
+                    <button onclick="checkKataSpeedQuiz(this, '${c.kr}')" class="kata-quiz-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:border-rose-400 hover:bg-rose-50 font-bold text-sm text-slate-800 transition shadow-2xs">
+                        ${c.kr}
+                    </button>
+                `).join('');
+            }
+        }
+
+        function checkKataSpeedQuiz(btn, selectedKr) {
+            if (kataQuizLocked || !currentKataQuizItem) return;
+            kataQuizLocked = true;
+
+            const isCorrect = selectedKr === currentKataQuizItem.kr;
+            const msgEl = document.getElementById('kata-quiz-msg');
+            const streakEl = document.getElementById('kata-quiz-streak');
+
+            document.querySelectorAll('.kata-quiz-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.trim() === currentKataQuizItem.kr) {
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+                }
+            });
+
+            speakJapanese(currentKataQuizItem.h);
+
+            if (isCorrect) {
+                kataQuizStreak++;
+                if (streakEl) streakEl.textContent = kataQuizStreak;
+                if (msgEl) {
+                    msgEl.textContent = `정답! '${currentKataQuizItem.k}'는 [${currentKataQuizItem.kr}] 입니다.`;
+                    msgEl.className = 'text-xs font-bold mt-3 h-4 text-emerald-600';
+                }
+            } else {
+                kataQuizStreak = 0;
+                if (streakEl) streakEl.textContent = '0';
+                btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-700');
+                if (msgEl) {
+                    msgEl.textContent = `오답! '${currentKataQuizItem.k}'의 발음은 [${currentKataQuizItem.kr}] 입니다.`;
+                    msgEl.className = 'text-xs font-bold mt-3 h-4 text-rose-600';
+                }
+            }
+
+            setTimeout(() => {
+                nextKataSpeedQuiz();
+            }, 1100);
+        }
+
+        function speakKataQuizChar() {
+            if (currentKataQuizItem) {
+                speakJapanese(currentKataQuizItem.h);
+            }
         }
 
         // ================= 1. 대화 목록 & 강좌 네비게이션 렌더링 =================
+        // ================= 1. 대화 목록 & 강좌 네비게이션 엔진 =================
         function initLessonSelector() {
             const select = document.getElementById('lesson-select');
-            select.innerHTML = dialogueGroups.map((group, idx) => `
-                <option value="${idx}">${group.lesson}. ${group.topic}</option>
-            `).join('');
+            if (!select) return;
+            select.innerHTML = dialogueGroups.map((group, idx) => 
+                `<option value="${idx}">${group.lesson} : ${group.topic}</option>`
+            ).join('');
+            select.value = currentLessonIndex;
         }
 
         function selectLesson(index) {
@@ -483,120 +877,113 @@
         }
 
         function changeLesson(delta) {
-            const newIndex = currentLessonIndex + delta;
-            if (newIndex >= 0 && newIndex < dialogueGroups.length) {
-                currentLessonIndex = newIndex;
+            const nextIdx = currentLessonIndex + delta;
+            if (nextIdx >= 0 && nextIdx < dialogueGroups.length) {
+                currentLessonIndex = nextIdx;
                 document.getElementById('lesson-select').value = currentLessonIndex;
                 renderList();
             }
         }
 
         function renderList() {
-            const container = document.getElementById('dialogue-container');
-            const notesContainer = document.getElementById('study-notes-container');
+            const group = dialogueGroups[currentLessonIndex];
+            if (!group) return;
+
             const showRomaji = document.getElementById('toggle-romaji').checked;
             const showMeaning = document.getElementById('toggle-meaning').checked;
 
-            // 이전강 / 다음강 버튼 활성화 상태 업데이트
-            document.getElementById('btn-prev-lesson').disabled = currentLessonIndex === 0;
-            document.getElementById('btn-next-lesson').disabled = currentLessonIndex === dialogueGroups.length - 1;
-            document.getElementById('lesson-select').value = currentLessonIndex;
+            // 이전강/다음강 버튼 활성화 상태 업데이트
+            document.getElementById('btn-prev-lesson').disabled = (currentLessonIndex === 0);
+            document.getElementById('btn-next-lesson').disabled = (currentLessonIndex === dialogueGroups.length - 1);
 
-            const group = dialogueGroups[currentLessonIndex];
+            // 대화문 카드 렌더링
+            const dialogueContainer = document.getElementById('dialogue-container');
+            const itemsHTML = group.items.map(item => {
+                const isQ = item.type === 'Q';
+                const badgeClass = isQ ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700';
+                const badgeText = isQ ? '질문' : '대답';
+                return `
+                    <div onclick="speakJapanese('${item.jp.replace(/'/g, "\\'")}')" class="p-4 sm:p-5 hover:bg-rose-50/40 transition cursor-pointer flex items-start justify-between gap-4 group">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <span class="mt-1 px-2.5 py-0.5 rounded-md text-xs font-bold shrink-0 ${badgeClass}">${badgeText}</span>
+                            <div>
+                                <p class="jp-font text-lg sm:text-xl font-bold text-slate-900 group-hover:text-rose-600 transition">${item.jp}</p>
+                                ${showRomaji ? `<p class="text-xs sm:text-sm text-slate-400 mt-1">${item.romaji}</p>` : ''}
+                                ${showMeaning ? `<p class="text-sm sm:text-base text-slate-700 font-medium mt-1.5">${item.kr}</p>` : ''}
+                            </div>
+                        </div>
+                        <button class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 group-hover:bg-rose-100 group-hover:text-rose-600 flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-volume-high text-sm"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
 
-            // 1) 현재 강좌 대화문 렌더링
-            container.innerHTML = `
+            dialogueContainer.innerHTML = `
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-md bg-rose-500 text-white text-xs font-bold">${group.lesson}</span>
-                            <span>${group.topic}</span>
-                        </h3>
-                        <span class="text-xs font-medium text-slate-500 bg-slate-200/70 px-2.5 py-1 rounded-full">총 ${group.items.length}문장</span>
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">${group.lesson}</span>
+                            <h2 class="font-bold text-slate-800 text-base sm:text-lg">${group.topic}</h2>
+                        </div>
+                        <span class="text-xs text-slate-400 hidden sm:inline">문장을 클릭하면 발음이 재생됩니다</span>
                     </div>
                     <div class="divide-y divide-slate-100">
-                        ${group.items.map(item => `
-                            <div onclick="speakJapanese('${item.jp}')" class="p-4 sm:px-6 hover:bg-rose-50/40 transition cursor-pointer flex items-center justify-between gap-4 group">
-                                <div class="flex items-start gap-3.5">
-                                    <span class="mt-1 px-2 py-0.5 text-xs font-bold rounded ${item.type === 'Q' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'} shrink-0">
-                                        ${item.type}
-                                    </span>
-                                    <div>
-                                        <p class="jp-font text-lg sm:text-xl font-bold text-slate-900 group-hover:text-rose-600 transition">${item.jp}</p>
-                                        ${showRomaji ? `<p class="text-xs text-slate-400 mt-0.5">${item.romaji}</p>` : ''}
-                                        <p class="text-sm text-slate-600 mt-1.5 font-medium ${showMeaning ? '' : 'blur-sm hover:blur-none transition select-none'}">
-                                            ${item.kr}
-                                        </p>
-                                    </div>
-                                </div>
-                                <button onclick="event.stopPropagation(); speakJapanese('${item.jp}')" aria-label="발음 듣기" class="w-10 h-10 rounded-full bg-slate-100 text-slate-500 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center transition shrink-0">
-                                    <i class="fa-solid fa-volume-high text-sm"></i>
-                                </button>
-                            </div>
-                        `).join('')}
+                        ${itemsHTML}
                     </div>
                 </div>
             `;
 
-            // 2) 하단 핵심 단어 및 문법 노트 렌더링
-            notesContainer.innerHTML = `
-                <!-- 핵심 단어 카드 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-                    <div class="bg-amber-50/70 px-5 py-3 border-b border-amber-100 flex items-center gap-2">
-                        <i class="fa-solid fa-book-open text-amber-600"></i>
-                        <h4 class="font-bold text-slate-800 text-sm">${group.lesson} 핵심 단어</h4>
+            // 하단 핵심 단어 및 문법 노트 렌더링
+            const notesContainer = document.getElementById('study-notes-container');
+            const vocabHTML = group.vocab.map(v => `
+                <div onclick="speakJapanese('${v.jp.replace(/~/g, '').replace(/'/g, "\\'")}')" class="p-3 rounded-xl bg-slate-50 hover:bg-rose-50 border border-slate-100 hover:border-rose-200 cursor-pointer transition flex items-center justify-between">
+                    <div>
+                        <span class="jp-font font-bold text-slate-900 text-base">${v.jp}</span>
+                        <span class="text-xs text-slate-400 ml-1.5">(${v.romaji})</span>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${v.kr}</p>
                     </div>
-                    <div class="p-4 divide-y divide-slate-100 flex-grow">
-                        ${group.vocab.map(v => `
-                            <div onclick="speakJapanese('${v.jp.replace('~', '')}')" class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-50 px-2 rounded-lg transition group">
-                                <div>
-                                    <span class="jp-font font-bold text-slate-900 group-hover:text-amber-600 transition">${v.jp}</span>
-                                    ${showRomaji ? `<span class="text-xs text-slate-400 ml-1.5">(${v.romaji})</span>` : ''}
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-sm text-slate-600 font-medium">${v.kr}</span>
-                                    <i class="fa-solid fa-volume-low text-xs text-slate-300 group-hover:text-amber-500"></i>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
+                    <i class="fa-solid fa-volume-low text-slate-400"></i>
                 </div>
+            `).join('');
 
-                <!-- 문법 포인트 카드 -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-                    <div class="bg-indigo-50/70 px-5 py-3 border-b border-indigo-100 flex items-center gap-2">
-                        <i class="fa-solid fa-lightbulb text-indigo-600"></i>
-                        <h4 class="font-bold text-slate-800 text-sm">${group.lesson} 문법 포인트</h4>
-                    </div>
-                    <div class="p-4 space-y-3 flex-grow">
-                        ${group.grammar.map(g => `
-                            <div class="bg-slate-50/80 p-3.5 rounded-xl border border-slate-100">
-                                <p class="jp-font font-bold text-sm text-indigo-700 mb-1">${g.title}</p>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${g.desc}</p>
-                            </div>
-                        `).join('')}
-                    </div>
+            const grammarHTML = group.grammar.map(g => `
+                <div class="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100">
+                    <h4 class="font-bold text-indigo-900 text-sm mb-1">${g.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${g.desc}</p>
+                </div>
+            `).join('');
+
+            notesContainer.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <h3 class="font-bold text-slate-800 text-base mb-3.5 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-rose-500"></i> 핵심 단어장
+                    </h3>
+                    <div class="space-y-2.5">${vocabHTML}</div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <h3 class="font-bold text-slate-800 text-base mb-3.5 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> 문법 포인트
+                    </h3>
+                    <div class="space-y-3">${grammarHTML}</div>
                 </div>
             `;
         }
 
-        // ================= 2. 플래시카드 로직 =================
+        // ================= 2. 플래시카드 엔진 =================
         let flashcardDeck = [...allSentences];
-        let currentCardIndex = 0;
-        let isFlipped = false;
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
 
-        function updateFlashcardUI() {
-            const card = flashcardDeck[currentCardIndex];
+        function renderFlashcard() {
+            const card = flashcardDeck[currentCardIdx];
+            if (!card) return;
+
             const inner = document.getElementById('flashcard-inner');
-            
-            // 카드가 뒤집혀 있다면 앞면으로 초기화
-            if (isFlipped) {
-                inner.classList.remove('rotate-y-180');
-                isFlipped = false;
-            }
+            isCardFlipped = false;
+            inner.classList.remove('rotate-y-180');
 
-            document.getElementById('fc-counter').textContent = `${currentCardIndex + 1} / ${flashcardDeck.length}`;
-            
+            document.getElementById('fc-counter').textContent = `${currentCardIdx + 1} / ${flashcardDeck.length}`;
             const badge = document.getElementById('fc-badge');
             if (card.type === 'Q') {
                 badge.textContent = '질문 (Q)';
@@ -614,22 +1001,18 @@
 
         function flipCard() {
             const inner = document.getElementById('flashcard-inner');
-            isFlipped = !isFlipped;
-            if (isFlipped) {
-                inner.classList.add('rotate-y-180');
-            } else {
-                inner.classList.remove('rotate-y-180');
-            }
+            isCardFlipped = !isCardFlipped;
+            inner.classList.toggle('rotate-y-180', isCardFlipped);
         }
 
         function nextCard() {
-            currentCardIndex = (currentCardIndex + 1) % flashcardDeck.length;
-            updateFlashcardUI();
+            currentCardIdx = (currentCardIdx + 1) % flashcardDeck.length;
+            renderFlashcard();
         }
 
         function prevCard() {
-            currentCardIndex = (currentCardIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
-            updateFlashcardUI();
+            currentCardIdx = (currentCardIdx - 1 + flashcardDeck.length) % flashcardDeck.length;
+            renderFlashcard();
         }
 
         function shuffleFlashcards() {
@@ -637,125 +1020,115 @@
                 const j = Math.floor(Math.random() * (i + 1));
                 [flashcardDeck[i], flashcardDeck[j]] = [flashcardDeck[j], flashcardDeck[i]];
             }
-            currentCardIndex = 0;
-            updateFlashcardUI();
+            currentCardIdx = 0;
+            renderFlashcard();
             showToast("플래시카드 순서를 섞었습니다!");
         }
 
         function speakCurrentCard() {
-            speakJapanese(flashcardDeck[currentCardIndex].jp);
+            const card = flashcardDeck[currentCardIdx];
+            if (card) speakJapanese(card.jp);
         }
 
-        // ================= 3. 퀴즈 모드 로직 =================
+        // ================= 3. 실전 퀴즈 엔진 =================
         let quizQuestions = [];
-        let currentQuizIndex = 0;
-        let score = 0;
-        let answered = false;
+        let quizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
 
         function startQuiz() {
-            // 전체 문장 중 10개를 무작위 추출
-            const shuffled = [...allSentences].sort(() => 0.5 - Math.random());
-            quizQuestions = shuffled.slice(0, 10);
-            currentQuizIndex = 0;
-            score = 0;
-            
+            const shuffled = [...allSentences].sort(() => Math.random() - 0.5);
+            quizQuestions = shuffled.slice(0, Math.min(10, shuffled.length));
+            quizIdx = 0;
+            quizScore = 0;
+
             document.getElementById('quiz-box').classList.remove('hidden');
             document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-total').textContent = quizQuestions.length;
             renderQuizQuestion();
         }
 
         function renderQuizQuestion() {
-            answered = false;
-            const currentQ = quizQuestions[currentQuizIndex];
-            
-            document.getElementById('quiz-current').textContent = currentQuizIndex + 1;
-            document.getElementById('quiz-total').textContent = quizQuestions.length;
-            document.getElementById('quiz-score').textContent = score;
-            document.getElementById('quiz-progress').style.width = `${((currentQuizIndex + 1) / quizQuestions.length) * 100}%`;
-            
-            document.getElementById('quiz-question').textContent = currentQ.jp;
+            quizAnswered = false;
+            const current = quizQuestions[quizIdx];
+            document.getElementById('quiz-current').textContent = quizIdx + 1;
+            document.getElementById('quiz-score').textContent = quizScore;
+            document.getElementById('quiz-progress').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = current.jp;
+
             document.getElementById('quiz-feedback').classList.add('hidden');
             document.getElementById('quiz-next-btn').classList.add('hidden');
 
-            // 오답 선택지 3개 생성
-            const wrongOptions = allSentences
-                .filter(item => item.kr !== currentQ.kr)
-                .sort(() => 0.5 - Math.random())
-                .slice(0, 3);
-            
-            const options = [currentQ, ...wrongOptions].sort(() => 0.5 - Math.random());
+            // 오답 보기 3개 추출
+            const wrongPool = allSentences.filter(s => s.kr !== current.kr).sort(() => Math.random() - 0.5);
+            const options = [current.kr, ...wrongPool.slice(0, 3).map(s => s.kr)].sort(() => Math.random() - 0.5);
 
-            const optionsContainer = document.getElementById('quiz-options');
-            optionsContainer.innerHTML = options.map((opt, idx) => `
-                <button onclick="checkAnswer(this, '${opt.kr.replace(/'/g, "\\'")}')" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-rose-400 hover:bg-rose-50/30 font-medium text-slate-700 transition flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                    <span>${opt.kr}</span>
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = options.map((opt, idx) => `
+                <button onclick="checkQuizAnswer(this, '${opt.replace(/'/g, "\\'")}')" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 font-medium text-slate-800 transition flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <span>${opt}</span>
                 </button>
             `).join('');
         }
 
-        function checkAnswer(btnElement, selectedKr) {
-            if (answered) return;
-            answered = true;
+        function checkQuizAnswer(btn, selectedKr) {
+            if (quizAnswered) return;
+            quizAnswered = true;
 
-            const currentQ = quizQuestions[currentQuizIndex];
-            const isCorrect = selectedKr === currentQ.kr;
-            const allBtns = document.querySelectorAll('.quiz-opt-btn');
-
-            allBtns.forEach(btn => {
-                btn.disabled = true;
-                btn.classList.remove('hover:border-rose-400', 'hover:bg-rose-50/30');
-                if (btn.textContent.includes(currentQ.kr)) {
-                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
-                }
-            });
-
-            const feedbackBox = document.getElementById('quiz-feedback');
+            const current = quizQuestions[quizIdx];
+            const isCorrect = (selectedKr === current.kr);
+            const feedbackEl = document.getElementById('quiz-feedback');
             const feedbackText = document.getElementById('quiz-feedback-text');
             const feedbackSub = document.getElementById('quiz-feedback-sub');
 
-            feedbackBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.includes(current.kr)) {
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                }
+            });
 
             if (isCorrect) {
-                score++;
-                document.getElementById('quiz-score').textContent = score;
-                feedbackBox.classList.add('bg-emerald-100', 'text-emerald-800');
-                feedbackText.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i>정답입니다!';
+                quizScore++;
+                document.getElementById('quiz-score').textContent = quizScore;
+                feedbackEl.className = 'mt-6 p-4 rounded-2xl text-center bg-emerald-50 text-emerald-800 border border-emerald-200';
+                feedbackText.textContent = '정답입니다! 🎉';
+                feedbackSub.textContent = `${current.jp} (${current.romaji})`;
             } else {
-                btnElement.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
-                feedbackBox.classList.add('bg-rose-100', 'text-rose-800');
-                feedbackText.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1.5"></i>아쉽네요! 오답입니다.';
+                btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                feedbackEl.className = 'mt-6 p-4 rounded-2xl text-center bg-rose-50 text-rose-800 border border-rose-200';
+                feedbackText.textContent = '아쉽네요! 오답입니다.';
+                feedbackSub.textContent = `정답: ${current.kr} (${current.romaji})`;
             }
-            
-            feedbackSub.textContent = `발음: ${currentQ.romaji}`;
-            speakJapanese(currentQ.jp);
 
-            const nextBtn = document.getElementById('quiz-next-btn');
-            nextBtn.textContent = currentQuizIndex === quizQuestions.length - 1 ? '결과 보기' : '다음 문제로';
-            nextBtn.classList.remove('hidden');
+            feedbackEl.classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+            speakJapanese(current.jp);
         }
 
         function nextQuiz() {
-            currentQuizIndex++;
-            if (currentQuizIndex < quizQuestions.length) {
+            quizIdx++;
+            if (quizIdx < quizQuestions.length) {
                 renderQuizQuestion();
             } else {
                 document.getElementById('quiz-box').classList.add('hidden');
                 document.getElementById('quiz-result').classList.remove('hidden');
-                document.getElementById('final-score').textContent = score;
+                document.getElementById('final-score').textContent = quizScore;
             }
         }
 
         function speakQuizQuestion() {
-            speakJapanese(quizQuestions[currentQuizIndex].jp);
+            const current = quizQuestions[quizIdx];
+            if (current) speakJapanese(current.jp);
         }
 
-        // 초기 렌더링 실행
-        window.onload = () => {
-            renderKana();
+        // ================= 앱 초기화 =================
+        window.addEventListener('DOMContentLoaded', () => {
             initLessonSelector();
+            renderKana();
             renderList();
-        };
+        });
     </script>
 </body>
 </html>
